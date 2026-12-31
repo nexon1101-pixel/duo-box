@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - "ios/**"
+      - "checks/**"
       - ".github/workflows/ios-build.yml"
 
 # ipa を「latest」のリリースに置くため、書き込みを許す
@@ -41,6 +42,11 @@ jobs:
           sudo xcode-select -s "$best/Contents/Developer"
           xcodebuild -version
           xcodebuild -showsdks | grep -i ios
+
+      - name: 2画面プレーヤーの URL の見分け方を確かめる
+        run: |
+          swiftc -parse-as-library ios/DuoBoxDebug/DualPlayer/DualVideoSource.swift checks/DualPlayerChecks.swift -o "$RUNNER_TEMP/dual-player-check"
+          "$RUNNER_TEMP/dual-player-check"
 
       - name: XcodeGenを入れる
         run: brew install xcodegen

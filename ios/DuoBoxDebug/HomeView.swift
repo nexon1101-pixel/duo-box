@@ -4,10 +4,13 @@ import SwiftUI
 /// 試したいモジュールが出てきたら、ここにカードと画面を足していく。
 struct HomeView: View {
     @State private var showHologram = false
+    @State private var showDualPlayer = false
 
     var body: some View {
         if showHologram {
             HologramView(onExit: { showHologram = false })
+        } else if showDualPlayer {
+            DualPlayerView(onExit: { showDualPlayer = false })
         } else {
             home
         }
@@ -24,6 +27,12 @@ struct HomeView: View {
                     systemImage: "cube.transparent",
                     colors: [.red, .orange]
                 ) { showHologram = true }
+                moduleCard(
+                    title: "2画面プレーヤー",
+                    detail: "YouTube や Twitch を2つ同時に流す",
+                    systemImage: "play.rectangle.on.rectangle",
+                    colors: [.orange, .pink]
+                ) { showDualPlayer = true }
                 Spacer()
                 Text(versionText)
                     .font(.caption)
